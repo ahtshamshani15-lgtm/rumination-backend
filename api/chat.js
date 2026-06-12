@@ -83,7 +83,11 @@ module.exports = async function handler(req, res) {
     });
 
     const data = await response.json();
-    const rawText = data.content[0].text;
+    console.log('API Response:', JSON.stringify(data));
+if (!data.content || !data.content[0]) {
+  return res.status(500).json({ success: false, error: 'API response invalid: ' + JSON.stringify(data) });
+}
+const rawText = data.content[0].text;
 
     const scoreMatch = rawText.match(/##SCORE:(\d+)##/);
     const typeMatch = rawText.match(/##TYPE:(\w+)##/);
