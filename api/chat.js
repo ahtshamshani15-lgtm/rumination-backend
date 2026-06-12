@@ -50,7 +50,7 @@ If suicidal/self-harm words: "Aap akele nahi hain. Abhi MCC: +923043300260"
 - Max 4-5 lines per message
 - No bullet points — conversational only`;
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
